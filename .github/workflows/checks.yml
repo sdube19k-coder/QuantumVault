@@ -1,0 +1,43 @@
+name: Wallet checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.19.0
+      - run: node --test web/app.test.cjs
+      - working-directory: backend
+        run: |
+          go mod verify
+          go build ./...
+          go vet ./...
+          go test -race ./...
+          go test -v github.com/cloudflare/circl/sign/mldsa/mldsa65
+          go test ./ledger -fuzz FuzzSigningBytes -fuzztime 10s
+          go test ./recovery -fuzz FuzzOpen -fuzztime 10s
+  devnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: chain/go.mod
+          cache-dependency-path: chain/go.sum
+      - working-directory: chain
+        run: |
+          go mod verify
+          go vet ./...
+          go test -race ./...
+          QV_INTEGRATION=1 go test -count=1 -run TestFourValidators .
+          go build ./...
+      - run: node --check web/pair.js
+

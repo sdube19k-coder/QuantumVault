@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantumVault • Test transfer</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="main"><div class="eyebrow">QuantumVault / USB companion</div>
+<h1>Test transfer</h1>
+<p class="banner">Local test network only. Signed transfers on a connected devnet are final. Sessions expire in five minutes.</p>
+<section class="card">
+<button class="btn" id="start">Start pairing</button>
+<div id="invite" hidden><h2>Open Approvals on your phone</h2><p>Scan the QR or enter this code in QuantumVault.</p>
+<img width="220" height="220" id="qr" alt="One-time pairing QR"><h2 id="code"></h2></div>
+<div id="compare" hidden><p>Check that the phone displays this same number before confirming on both screens.</p><h2 id="match"></h2></div>
+<p role="status" id="state"></p>
+<form hidden id="request">
+<div class="field"><label for="recipient">Test recipient • wallet ID or community-pool</label><input id="recipient" required maxlength="64" pattern="[a-z0-9][a-z0-9\-]{0,63}"></div>
+<div class="field"><label for="amount">Test units • fee 1 unit</label><input id="amount" required type="number" min="1" max="1000000" step="1"></div>
+<button class="btn">Codes match • Request approval</button></form>
+<button hidden class="btn secondary" id="cancel">Revoke session</button>
+</section><section class="card" id="ledger" hidden><h2>Finalized activity</h2><p id="balance"></p><div id="entries"></div></section></main><script src="pair.js" type="module"></script></body></html>
+
